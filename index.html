@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>极简订阅 · Subscription Manager</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --fg: #1d1d1f;
+      --muted: #6e6e73;
+      --card: #f5f5f7;
+      --border: #e5e5ea;
+      --accent: #0071e3;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f0f11;
+        --fg: #f5f5f7;
+        --muted: #a1a1a6;
+        --card: #1c1c1e;
+        --border: #2c2c2e;
+        --accent: #2997ff;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .lang-switch button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 12px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .lang-switch button.active {
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .hero {
+      padding: 40px 0 28px;
+    }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: 32px;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0 0 24px;
+      font-size: 16px;
+      color: var(--muted);
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      color: var(--fg);
+      background: var(--card);
+    }
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    section {
+      margin-top: 32px;
+      padding: 24px;
+      background: var(--card);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+    section h2 {
+      margin: 0 0 14px;
+      font-size: 19px;
+    }
+    ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 8px;
+    }
+    a {
+      color: var(--accent);
+    }
+    footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    [data-lang] { display: none; }
+    [data-lang].visible { display: block; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">极简订阅 · Subscription Manager</div>
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button id="btn-zh" type="button" onclick="setLang('zh')">中文</button>
+        <button id="btn-en" type="button" onclick="setLang('en')">English</button>
+      </div>
+    </header>
+
+    <!-- 中文内容 -->
+    <main data-lang="zh" class="visible">
+      <div class="hero">
+        <h1>清晰掌控每一笔周期性订阅</h1>
+        <p>极简订阅是一款专注于隐私与简洁体验的 iOS 订阅管理工具。无广告、无账号注册、无第三方追踪，所有数据仅保存在你的设备与个人 iCloud 中。</p>
+        <div class="actions">
+          <a class="btn primary" href="./privacy.html">查看隐私政策</a>
+          <a class="btn" href="https://github.com/hubjet/subscription-manager/issues" target="_blank" rel="noopener">技术支持与反馈</a>
+        </div>
+      </div>
+
+      <section>
+        <h2>核心功能</h2>
+        <ul>
+          <li><strong>订阅与账单管理</strong>：集中记录各类周期性订阅、金额、币种、周期与自定义分类。</li>
+          <li><strong>续费提醒</strong>：通过本地通知提前提醒即将扣费的订阅，避免遗忘续费。</li>
+          <li><strong>日历与消费统计</strong>：按月/年维度清晰查看支出趋势与续费日程。</li>
+          <li><strong>凭证与发票留存</strong>：支持拍照或从相册选择付款凭证与发票图片保存至对应记录。</li>
+          <li><strong>桌面小组件与 iCloud 同步</strong>：主屏幕快速查看即将到期订阅，支持通过个人 iCloud 私有库跨设备同步。</li>
+          <li><strong>本地备份与恢复</strong>：支持手动导出与导入备份文件，数据完全归你所有。</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>技术支持与联系我们</h2>
+        <p>如果你在使用过程中遇到任何问题，或有功能建议，欢迎通过以下方式联系我们：</p>
+        <ul>
+          <li>GitHub Issues：<a href="https://github.com/hubjet/subscription-manager/issues" target="_blank" rel="noopener">github.com/hubjet/subscription-manager/issues</a></li>
+          <li>联系人：xingwei</li>
+          <li>联系邮箱：<a href="mailto:janstaee@gmail.com">janstaee@gmail.com</a></li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- English Content -->
+    <main data-lang="en">
+      <div class="hero">
+        <h1>Stay on Top of Every Recurring Subscription</h1>
+        <p>Subscription Manager (极简订阅) is a clean, privacy-first subscription tracker for iOS. No ads, no account registration, and no third-party tracking. Your data stays on your device and in your personal iCloud.</p>
+        <div class="actions">
+          <a class="btn primary" href="./privacy.html?lang=en">Read Privacy Policy</a>
+          <a class="btn" href="https://github.com/hubjet/subscription-manager/issues" target="_blank" rel="noopener">Support &amp; Feedback</a>
+        </div>
+      </div>
+
+      <section>
+        <h2>Key Features</h2>
+        <ul>
+          <li><strong>Subscription Tracking</strong>: Organize recurring services, billing cycles, amounts, currencies, and custom categories in one place.</li>
+          <li><strong>Renewal Reminders</strong>: Receive local notifications ahead of upcoming charges.</li>
+          <li><strong>Calendar &amp; Analytics</strong>: Visualize monthly and yearly spending trends and renewal schedules.</li>
+          <li><strong>Receipts &amp; Invoices</strong>: Attach receipt or invoice photos via camera or system photo picker.</li>
+          <li><strong>Widgets &amp; iCloud Sync</strong>: View upcoming renewals on your Home Screen and sync privately across Apple devices via your personal iCloud.</li>
+          <li><strong>Local Backup &amp; Restore</strong>: Export and import your own backup files anytime.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Support &amp; Contact</h2>
+        <p>If you need help or have feedback, please reach out via:</p>
+        <ul>
+          <li>GitHub Issues: <a href="https://github.com/hubjet/subscription-manager/issues" target="_blank" rel="noopener">github.com/hubjet/subscription-manager/issues</a></li>
+          <li>Contact: xingwei</li>
+          <li>Email: <a href="mailto:janstaee@gmail.com">janstaee@gmail.com</a></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 极简订阅 · Subscription Manager</span>
+      <span><a href="./privacy.html">隐私政策 / Privacy Policy</a></span>
+    </footer>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      document.querySelectorAll('[data-lang]').forEach(function (el) {
+        el.classList.toggle('visible', el.getAttribute('data-lang') === lang);
+      });
+      document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    }
+    (function initLang() {
+      var params = new URLSearchParams(window.location.search);
+      var q = params.get('lang');
+      if (q === 'en' || q === 'zh') {
+        setLang(q);
+      } else {
+        var nav = (navigator.language || '').toLowerCase();
+        setLang(nav.startsWith('zh') ? 'zh' : 'en');
+      }
+    })();
+  </script>
+</body>
+</html>
